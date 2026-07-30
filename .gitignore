@@ -1,0 +1,19 @@
+# Сырой архив источников и собранный корпус — не хранятся в git
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Окружение
+.env
+.env.*
+
+# macOS
+.DS_Store
