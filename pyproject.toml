@@ -8,6 +8,7 @@ dependencies = [
     "psycopg[binary]>=3.2",
     "pgvector>=0.3",
     "click>=8.1",
+    "python-telegram-bot>=22,<23",
 ]
 
 [project.optional-dependencies]

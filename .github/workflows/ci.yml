@@ -4,9 +4,23 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: taxa
+          POSTGRES_PASSWORD: taxa
+          POSTGRES_DB: taxa_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U taxa -d taxa_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TAXA_TEST_DATABASE_URL: postgresql://taxa:taxa@127.0.0.1:5432/taxa_test
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
-      - run: uv sync --extra dev
+      - run: uv sync --locked --extra dev
       - run: uv run ruff check .
       - run: uv run pytest -v

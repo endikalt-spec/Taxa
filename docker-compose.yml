@@ -1,0 +1,16 @@
+# Вариант для машин с Docker. На машине разработки использовался локальный
+# PostgreSQL с pgvector — см. README, раздел «Запуск».
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: taxa
+      POSTGRES_PASSWORD: taxa
+      POSTGRES_DB: taxa
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - taxa-pgdata:/var/lib/postgresql/data
+
+volumes:
+  taxa-pgdata:
